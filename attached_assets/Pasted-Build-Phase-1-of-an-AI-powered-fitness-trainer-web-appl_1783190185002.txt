@@ -1,0 +1,180 @@
+Build Phase 1 of an AI-powered fitness trainer web application called "FitAI Coach".
+
+The goal of this phase is to create the authentication system, user onboarding flow, database structure, and dashboard UI only. Do not implement webcam access, AI pose detection, workout tracking, or speech features yet.
+
+## Tech Stack
+
+Frontend:
+
+* React
+* Next.js
+* Tailwind CSS
+
+Backend:
+
+* FastAPI (Python)
+
+Database:
+
+* PostgreSQL
+
+Authentication:
+
+* Firebase Authentication
+
+## Features to Implement
+
+### 1. Landing Page
+
+Create a modern responsive landing page with:
+
+* Hero section
+* Features section
+* Testimonials section
+* FAQ section
+* Pricing placeholder section
+* Login button
+* Sign Up button
+* Dark mode support
+
+### 2. Authentication
+
+Implement:
+
+* Email and password signup
+* Email and password login
+* Google login
+* Forgot password functionality
+* Logout functionality
+* Protected routes for authenticated users
+
+### 3. User Onboarding
+
+After first signup, redirect the user to complete their profile.
+
+Collect the following information:
+
+* Full Name
+* Age
+* Gender
+* Height
+* Weight
+* Fitness Goal
+* Fitness Level (Beginner, Intermediate, Advanced)
+* Existing Injuries
+* Available Equipment
+* Preferred Workout Duration
+
+Fitness goals should include:
+
+* Weight Loss
+* Muscle Gain
+* Strength Building
+* Flexibility
+* General Fitness
+
+Store all profile information in PostgreSQL.
+
+### 4. Dashboard
+
+Create a clean and modern dashboard displaying placeholder information for now:
+
+Cards:
+
+* Today's Workout
+* Calories Burned
+* Current Streak
+* Fitness Goal
+* Weekly Progress
+
+Sections:
+
+* Recent Activity
+* Workout History
+* Achievements
+* Upcoming Workout Plan
+
+Use mock data for all analytics and charts in this phase.
+
+### 5. User Profile Page
+
+Allow users to:
+
+* View profile information
+* Edit profile information
+* Update fitness goals
+* Update personal details
+
+### 6. Navigation
+
+Authenticated users should have:
+
+* Dashboard
+* Profile
+* Settings
+* Logout
+
+Unauthenticated users should only see:
+
+* Home
+* Login
+* Sign Up
+
+### 7. Settings Page
+
+Include:
+
+* Dark Mode Toggle
+* Notification Preferences
+* Account Settings
+* Delete Account Option
+
+### 8. Database Design
+
+Create tables for:
+
+* Users
+* User Profiles
+* Settings
+* Workout History (empty for now)
+* Achievements (empty for now)
+
+Use proper relationships and indexing.
+
+### 9. Folder Structure
+
+Create a scalable production-ready folder structure with:
+
+* Components
+* Pages
+* API routes
+* Services
+* Hooks
+* Context providers
+* Database models
+
+### 10. Deliverables
+
+Generate:
+
+* Complete frontend code
+* Backend API structure
+* Database schema
+* Environment variable examples
+* Installation instructions
+* Project folder structure
+* README file
+
+The code should be clean, modular, scalable, and production-ready.
+
+Do not implement:
+
+* Webcam integration
+* Pose estimation
+* Rep counting
+* Speech recognition
+* Voice feedback
+* Workout generation
+* AI features
+
+Those features will be added in future phases.

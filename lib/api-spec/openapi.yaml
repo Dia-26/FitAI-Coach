@@ -3,13 +3,23 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: FitAI Coach API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: profile
+    description: User profile management
+  - name: dashboard
+    description: Dashboard and stats
+  - name: workouts
+    description: Workout history
+  - name: achievements
+    description: User achievements
+  - name: settings
+    description: User settings
 paths:
   /healthz:
     get:
@@ -24,6 +34,138 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /users/profile:
+    get:
+      operationId: getUserProfile
+      tags: [profile]
+      summary: Get current user profile
+      description: Returns the authenticated user's profile, null if not yet onboarded
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "404":
+          description: Profile not found
+    post:
+      operationId: createUserProfile
+      tags: [profile]
+      summary: Create user profile (onboarding)
+      description: Creates profile for a new user after signup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserProfileInput"
+      responses:
+        "201":
+          description: Profile created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "400":
+          description: Invalid input
+    patch:
+      operationId: updateUserProfile
+      tags: [profile]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserProfileUpdate"
+      responses:
+        "200":
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "404":
+          description: Profile not found
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary
+      description: Returns stats cards, recent activity, and progress data
+      responses:
+        "200":
+          description: Dashboard summary data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /workout-history:
+    get:
+      operationId: listWorkoutHistory
+      tags: [workouts]
+      summary: List workout history
+      description: Returns the user's workout history entries
+      responses:
+        "200":
+          description: Workout history list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WorkoutHistoryEntry"
+
+  /achievements:
+    get:
+      operationId: listAchievements
+      tags: [achievements]
+      summary: List achievements
+      description: Returns all achievements with earned status
+      responses:
+        "200":
+          description: Achievements list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Achievement"
+
+  /settings:
+    get:
+      operationId: getUserSettings
+      tags: [settings]
+      summary: Get user settings
+      responses:
+        "200":
+          description: User settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+    patch:
+      operationId: updateUserSettings
+      tags: [settings]
+      summary: Update user settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserSettingsUpdate"
+      responses:
+        "200":
+          description: Settings updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +176,257 @@ components:
       required:
         - status
 
+    UserProfile:
+      type: object
+      required:
+        - id
+        - clerkUserId
+        - fullName
+        - age
+        - gender
+        - heightCm
+        - weightKg
+        - fitnessGoal
+        - fitnessLevel
+        - preferredWorkoutDurationMin
+        - onboardingCompleted
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        clerkUserId:
+          type: string
+        fullName:
+          type: string
+        age:
+          type: integer
+        gender:
+          type: string
+        heightCm:
+          type: number
+        weightKg:
+          type: number
+        fitnessGoal:
+          type: string
+        fitnessLevel:
+          type: string
+        existingInjuries:
+          type: ["string", "null"]
+        availableEquipment:
+          type: ["string", "null"]
+        preferredWorkoutDurationMin:
+          type: integer
+        onboardingCompleted:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    UserProfileInput:
+      type: object
+      required:
+        - fullName
+        - age
+        - gender
+        - heightCm
+        - weightKg
+        - fitnessGoal
+        - fitnessLevel
+        - preferredWorkoutDurationMin
+      properties:
+        fullName:
+          type: string
+          minLength: 1
+        age:
+          type: integer
+          minimum: 13
+          maximum: 120
+        gender:
+          type: string
+        heightCm:
+          type: number
+        weightKg:
+          type: number
+        fitnessGoal:
+          type: string
+          enum: [weight_loss, muscle_gain, strength_building, flexibility, general_fitness]
+        fitnessLevel:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        existingInjuries:
+          type: string
+        availableEquipment:
+          type: string
+        preferredWorkoutDurationMin:
+          type: integer
+          minimum: 15
+          maximum: 180
+
+    UserProfileUpdate:
+      type: object
+      properties:
+        fullName:
+          type: string
+          minLength: 1
+        age:
+          type: integer
+          minimum: 13
+          maximum: 120
+        gender:
+          type: string
+        heightCm:
+          type: number
+        weightKg:
+          type: number
+        fitnessGoal:
+          type: string
+          enum: [weight_loss, muscle_gain, strength_building, flexibility, general_fitness]
+        fitnessLevel:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        existingInjuries:
+          type: string
+        availableEquipment:
+          type: string
+        preferredWorkoutDurationMin:
+          type: integer
+          minimum: 15
+          maximum: 180
+
+    DashboardSummary:
+      type: object
+      required:
+        - todaysWorkout
+        - caloriesBurned
+        - currentStreak
+        - fitnessGoal
+        - weeklyProgressPercent
+        - recentActivity
+        - upcomingWorkout
+      properties:
+        todaysWorkout:
+          type: ["string", "null"]
+        caloriesBurned:
+          type: integer
+        currentStreak:
+          type: integer
+        fitnessGoal:
+          type: string
+        weeklyProgressPercent:
+          type: integer
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+        upcomingWorkout:
+          type: ["string", "null"]
+
+    ActivityItem:
+      type: object
+      required:
+        - id
+        - label
+        - timestamp
+        - type
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+        timestamp:
+          type: string
+        type:
+          type: string
+
+    WorkoutHistoryEntry:
+      type: object
+      required:
+        - id
+        - name
+        - durationMin
+        - caloriesBurned
+        - completedAt
+        - status
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        durationMin:
+          type: integer
+        caloriesBurned:
+          type: integer
+        completedAt:
+          type: string
+        status:
+          type: string
+
+    Achievement:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - icon
+        - earned
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        earned:
+          type: boolean
+        earnedAt:
+          type: ["string", "null"]
+
+    UserSettings:
+      type: object
+      required:
+        - id
+        - clerkUserId
+        - darkMode
+        - emailNotifications
+        - pushNotifications
+        - weeklyReport
+        - workoutReminders
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+        clerkUserId:
+          type: string
+        darkMode:
+          type: boolean
+        emailNotifications:
+          type: boolean
+        pushNotifications:
+          type: boolean
+        weeklyReport:
+          type: boolean
+        workoutReminders:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    UserSettingsUpdate:
+      type: object
+      properties:
+        darkMode:
+          type: boolean
+        emailNotifications:
+          type: boolean
+        pushNotifications:
+          type: boolean
+        weeklyReport:
+          type: boolean
+        workoutReminders:
+          type: boolean

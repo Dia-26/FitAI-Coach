@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "FitAI Coach"
+version = "1.0.0"
+id = "artifacts/fitai-coach"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19534
+
+[services.development]
+run = "pnpm --filter @workspace/fitai-coach run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fitai-coach", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fitai-coach/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19534"
+BASE_PATH = "/"
