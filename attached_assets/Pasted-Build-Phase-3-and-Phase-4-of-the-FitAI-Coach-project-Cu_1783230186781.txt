@@ -1,0 +1,253 @@
+Build Phase 3 and Phase 4 of the FitAI Coach project.
+
+Current project status:
+
+* Authentication is complete.
+* Dashboard is complete.
+* Webcam feed is working.
+* MediaPipe Pose integration is complete.
+* Body landmarks and skeleton overlay are functioning.
+* Joint angle calculations are available.
+
+The goal of this phase is to implement exercise recognition, repetition counting, and basic form validation.
+
+## Technologies
+
+Use:
+
+* React
+* Next.js
+* Tailwind CSS
+* MediaPipe Pose
+* TypeScript
+* FastAPI backend if required
+
+## Phase 3: Squat Detection Module
+
+### Squat State Machine
+
+Implement a state machine with the following states:
+
+1. Standing Position
+2. Descending Position
+3. Bottom Position
+4. Ascending Position
+
+A repetition should only be counted when the user:
+
+* Moves from standing position
+* Reaches sufficient squat depth
+* Returns completely to standing position
+
+Prevent false counting caused by:
+
+* Partial movements
+* Camera noise
+* Small body movements
+
+### Squat Detection Rules
+
+Use:
+
+* Knee angle
+* Hip angle
+* Shoulder alignment
+
+Example thresholds:
+
+* Standing: Knee angle > 160°
+* Bottom position: Knee angle < 90°
+
+These values should be configurable.
+
+### Squat Counter
+
+Display:
+
+* Current rep count
+* Target reps
+* Remaining reps
+* Current squat state
+
+Example:
+Squats: 8 / 15
+
+### Squat Form Validation
+
+Detect:
+
+* Insufficient depth
+* Leaning too far forward
+* Knees collapsing inward
+* Uneven weight distribution
+
+Display feedback messages:
+
+* Go lower for a full squat.
+* Keep your chest up.
+* Keep your knees aligned with your toes.
+* Maintain a straight back.
+
+### Squat Accuracy Score
+
+Generate an accuracy score between 0 and 100 based on:
+
+* Range of motion
+* Symmetry
+* Posture quality
+* Squat depth
+
+Display:
+Accuracy: 92%
+
+## Phase 4: Additional Exercise Modules
+
+Implement support for:
+
+* Pushups
+* Lunges
+* Jumping Jacks
+
+Create a reusable exercise framework so additional exercises can easily be added later.
+
+Example interface:
+
+ExerciseDetector
+
+* detectStartPosition()
+* detectEndPosition()
+* validateForm()
+* countRep()
+* provideFeedback()
+
+## Pushup Detection
+
+Use:
+
+* Elbow angle
+* Shoulder angle
+* Hip alignment
+
+Count a repetition only when:
+
+* User lowers body sufficiently
+* User returns to full extension
+
+Detect incorrect form:
+
+* Hips too high
+* Hips sagging
+* Incomplete range of motion
+* Arms not fully extended
+
+Feedback examples:
+
+* Lower your chest further.
+* Keep your body straight.
+* Fully extend your arms.
+
+## Lunge Detection
+
+Use:
+
+* Front knee angle
+* Back knee angle
+* Torso angle
+
+Detect:
+
+* Knee moving too far forward
+* Poor balance
+* Shallow lunges
+
+Feedback:
+
+* Lower your back knee further.
+* Keep your torso upright.
+* Keep your front knee behind your toes.
+
+## Jumping Jack Detection
+
+Track:
+
+* Arm positions
+* Leg positions
+
+Count repetitions when:
+
+* Arms move above head
+* Legs move apart
+* User returns to starting position
+
+## Exercise Selection Screen
+
+Create a page allowing users to choose:
+
+* Squats
+* Pushups
+* Lunges
+* Jumping Jacks
+
+Allow:
+
+* Target rep selection
+* Timer mode
+* Free workout mode
+
+## Workout Session UI
+
+Display:
+
+* Webcam feed
+* Skeleton overlay
+* Current exercise
+* Rep count
+* Accuracy score
+* Real-time feedback
+* Timer
+
+## Performance Optimization
+
+Requirements:
+
+* Minimum 20 FPS processing
+* Smooth webcam rendering
+* Efficient pose calculations
+* Avoid unnecessary React re-renders
+
+## Folder Structure
+
+Create reusable modules:
+
+/components
+Camera
+SkeletonOverlay
+RepCounter
+FeedbackPanel
+
+/exercises
+SquatDetector
+PushupDetector
+LungeDetector
+JumpingJackDetector
+
+/utils
+angleCalculator
+poseHelpers
+exerciseStates
+
+## Do Not Implement Yet
+
+Do not implement:
+
+* Speech recognition
+* Voice feedback
+* AI workout planning
+* Database persistence
+* Progress analytics
+* Calorie prediction
+* Workout recommendations
+
+These features will be implemented in future phases.
+
+Generate clean, modular, scalable, production-ready code with reusable exercise detection architecture.

@@ -12,6 +12,8 @@ import { Profile } from "@/pages/Profile";
 import { Settings } from "@/pages/Settings";
 import { Onboarding } from "@/pages/Onboarding";
 import { PoseTrainer } from "@/pages/PoseTrainer";
+import { ExerciseSelect } from "@/pages/ExerciseSelect";
+import { WorkoutSession } from "@/pages/WorkoutSession";
 import { Shell } from "@/components/layout/Shell";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -183,6 +185,12 @@ function ClerkProviderWithRoutes() {
           </Route>
           <Route path="/pose">
             {() => <ProtectedRoute component={PoseTrainer} />}
+          </Route>
+          <Route path="/workout">
+            {() => <ProtectedRoute component={ExerciseSelect} />}
+          </Route>
+          <Route path="/workout/session">
+            {() => <ProtectedNoShellRoute component={WorkoutSession} />}
           </Route>
           <Route>
             <div className="min-h-screen w-full flex items-center justify-center bg-background">

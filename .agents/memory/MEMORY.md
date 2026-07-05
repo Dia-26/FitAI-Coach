@@ -1,1 +1,3 @@
 - [MediaPipe Pose integration](mediapipe-pose.md) — tasks-vision@0.10.35 via CDN WASM; GPU→CPU fallback; camera stream must be torn down on unmount or stream leaks.
+- [Exercise detector architecture](exercise-detectors.md) — standalone class per exercise, no shared base class; each owns its state machine and accuracy scoring.
+- [Workout session hook](workout-session-hook.md) — single RAF loop pattern with idempotent startCamera guard and throttled setState at 15Hz.

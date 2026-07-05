@@ -166,11 +166,7 @@ export function usePoseDetection(
       du.drawLandmarks(pose, {
         color: "#ffffff",
         fillColor: "#10b981",
-        radius: (lm) => {
-          // Make hand/foot landmarks smaller
-          const i = pose.indexOf(lm);
-          return i >= 17 && i <= 22 ? 2 : 4;
-        },
+        radius: 4,
         lineWidth: 1,
       });
     } else {
