@@ -7,11 +7,11 @@ import { useEffect, useRef } from "react";
 import { queryClient } from "@/lib/queryClient";
 
 import { LandingPage } from "@/pages/Landing";
-// Placeholder for other pages to be created
 import { Dashboard } from "@/pages/Dashboard";
 import { Profile } from "@/pages/Profile";
 import { Settings } from "@/pages/Settings";
 import { Onboarding } from "@/pages/Onboarding";
+import { PoseTrainer } from "@/pages/PoseTrainer";
 import { Shell } from "@/components/layout/Shell";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -180,6 +180,9 @@ function ClerkProviderWithRoutes() {
           </Route>
           <Route path="/settings">
             {() => <ProtectedRoute component={Settings} />}
+          </Route>
+          <Route path="/pose">
+            {() => <ProtectedRoute component={PoseTrainer} />}
           </Route>
           <Route>
             <div className="min-h-screen w-full flex items-center justify-center bg-background">

@@ -1,0 +1,1 @@
+- [MediaPipe Pose integration](mediapipe-pose.md) — tasks-vision@0.10.35 via CDN WASM; GPU→CPU fallback; camera stream must be torn down on unmount or stream leaks.

@@ -1,4 +1,4 @@
-import { Activity, LayoutDashboard, Settings, User } from "lucide-react";
+import { Activity, LayoutDashboard, Settings, User, ScanLine } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useClerk, useUser } from "@clerk/react";
 import { Button } from "@/components/ui/button";
@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 const NavItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
+  { icon: ScanLine, label: "Pose Trainer", href: "/pose" },
   { icon: User, label: "Profile", href: "/profile" },
   { icon: Settings, label: "Settings", href: "/settings" },
 ];
