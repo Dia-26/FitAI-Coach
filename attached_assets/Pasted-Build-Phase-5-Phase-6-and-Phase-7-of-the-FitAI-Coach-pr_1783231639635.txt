@@ -1,0 +1,330 @@
+Build Phase 5, Phase 6, and Phase 7 of the FitAI Coach project.
+
+Current project status:
+
+* Authentication system is complete.
+* User onboarding is complete.
+* Dashboard is functional.
+* Webcam and pose detection are working.
+* Skeleton tracking is implemented.
+* Squat, pushup, lunge, and jumping jack detection are implemented.
+* Repetition counting is functioning.
+* Form validation is available.
+
+The goal of these phases is to add voice coaching, personalized workout generation, progress analytics, and gamification.
+
+---
+
+## PHASE 5 — AI VOICE COACH
+
+Implement a real-time AI voice assistant that behaves like a personal trainer.
+
+Features:
+
+1. Text To Speech
+   The application should speak:
+
+* Rep count updates
+* Exercise instructions
+* Form correction advice
+* Rest notifications
+* Workout completion messages
+* Motivational messages
+
+Examples:
+
+* "Great job! 5 reps completed."
+* "Keep your back straight."
+* "Go slightly lower for a full squat."
+* "Take a 30 second break."
+* "Workout completed successfully."
+
+2. Speech Recognition
+   Allow users to control workouts using voice commands.
+
+Supported commands:
+
+* Start workout
+* Pause workout
+* Resume workout
+* Stop workout
+* Skip exercise
+* Repeat instructions
+* Increase difficulty
+* Reduce difficulty
+* How many reps are left?
+* How much time is remaining?
+* How many calories have I burned?
+
+3. Smart Coaching
+   The AI coach should:
+
+* Encourage users during difficult sets.
+* Detect inactivity.
+* Suggest rest periods.
+* Warn about repeated incorrect form.
+
+Examples:
+
+* "You seem tired. Take a short break."
+* "Excellent consistency today."
+* "You've maintained great form."
+
+4. Voice Settings
+   Allow users to configure:
+
+* Voice speed
+* Voice pitch
+* Male or female voice
+* Volume level
+* Enable or disable coaching
+
+---
+
+## PHASE 6 — PERSONALIZED WORKOUT GENERATOR
+
+Implement an AI-driven workout planning system.
+
+Input Parameters:
+
+* Age
+* Weight
+* Height
+* Fitness goal
+* Experience level
+* Injury history
+* Available equipment
+* Workout duration preference
+* Previous workout history
+
+Supported Goals:
+
+* Weight loss
+* Muscle gain
+* Strength training
+* Endurance
+* Flexibility
+* General fitness
+
+Generate:
+
+* Daily workout plans
+* Weekly workout schedules
+* Monthly progression plans
+
+Example:
+
+Monday:
+
+* Squats
+* Pushups
+* Lunges
+
+Tuesday:
+
+* Cardio
+* Mobility exercises
+
+Wednesday:
+
+* Upper body training
+
+The system should automatically adjust difficulty based on:
+
+* Completion rate
+* Accuracy score
+* Fatigue level
+* Recovery time
+
+Examples:
+
+* Increase reps if workouts become too easy.
+* Reduce intensity after repeated failures.
+* Introduce advanced variations gradually.
+
+Exercise Variations:
+Pushups:
+
+* Wall Pushups
+* Knee Pushups
+* Standard Pushups
+* Decline Pushups
+
+Squats:
+
+* Assisted Squats
+* Bodyweight Squats
+* Goblet Squats
+* Jump Squats
+
+6. Adaptive Recommendations
+
+Examples:
+
+* User struggles with pushups.
+
+* AI recommends knee pushups.
+
+* User completes workouts easily.
+
+* AI increases challenge level.
+
+7. Rest and Recovery Planner
+
+Calculate:
+
+* Recovery score
+* Recommended rest days
+* Training frequency
+
+---
+
+## PHASE 7 — ANALYTICS, PROGRESS TRACKING AND GAMIFICATION
+
+1. Workout Analytics Dashboard
+
+Display:
+
+* Total workouts completed
+* Total reps completed
+* Total calories burned
+* Workout duration statistics
+* Weekly consistency score
+* Accuracy score trends
+
+2. Progress Charts
+
+Create charts for:
+
+* Calories burned over time
+* Workout frequency
+* Exercise volume
+* Strength improvement
+* Weight changes
+* Streak progression
+
+3. Achievement System
+
+Examples:
+
+* First Workout
+* 7 Day Streak
+* 100 Squats Completed
+* 1000 Calories Burned
+* Perfect Form Session
+* Consistency Champion
+
+4. XP and Leveling System
+
+Users earn XP for:
+
+* Completing workouts
+* Maintaining good form
+* Completing challenges
+* Maintaining streaks
+
+Example:
+Level 1 → Beginner
+Level 5 → Intermediate
+Level 10 → Advanced
+Level 20 → Elite Athlete
+
+5. Daily Challenges
+
+Examples:
+
+* Complete 50 squats.
+* Finish a 20-minute workout.
+* Maintain a 7-day streak.
+
+6. Weekly Challenges
+
+Examples:
+
+* Burn 2000 calories.
+* Complete 5 workouts.
+* Reach 90% average form accuracy.
+
+7. Leaderboards
+
+Allow users to compare:
+
+* Weekly streaks
+* Calories burned
+* Workout completion rates
+
+8. Workout Reports
+
+Generate:
+
+* Daily report
+* Weekly report
+* Monthly report
+
+Include:
+
+* Exercises completed
+* Improvement areas
+* Performance trends
+* Recommended next steps
+
+9. Export Features
+
+Allow users to export:
+
+* Workout history
+* Progress reports
+* Analytics data
+* Achievement history
+
+Supported formats:
+
+* PDF
+* CSV
+
+---
+
+## DATABASE CHANGES
+
+Add tables:
+
+WorkoutSessions
+ExercisePerformance
+Achievements
+Challenges
+XPHistory
+LeaderboardScores
+WorkoutPlans
+VoicePreferences
+
+---
+
+## API ENDPOINTS
+
+Create APIs for:
+
+* Workout generation
+* Progress tracking
+* Achievement unlocking
+* Voice settings
+* Challenge management
+* Analytics retrieval
+
+---
+
+## DO NOT IMPLEMENT YET
+
+Do not implement:
+
+* Nutrition recommendations
+* Water intake tracking
+* Wearable integration
+* Smartwatch synchronization
+* AI fatigue prediction
+* Emotion detection
+* Sleep analysis
+* Multi-language support
+
+These features belong to future phases.
+
+Generate clean, modular, production-ready code with reusable services and scalable architecture suitable for thousands of users.
