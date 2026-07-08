@@ -1,0 +1,150 @@
+Before implementing any new functionality, thoroughly inspect the existing codebase.
+
+## Step 1: Project Audit
+
+Verify that the following features are fully implemented and working correctly.
+
+### Authentication
+
+* User Signup
+* User Login
+* Google Authentication
+* Logout
+* Forgot Password
+* Protected Routes
+
+### Dashboard
+
+* Dashboard UI
+* User Profile
+* Settings Page
+* Responsive Layout
+
+### Webcam
+
+* Webcam Access
+* Camera Permissions
+* Live Camera Feed
+
+### Pose Detection
+
+* MediaPipe Pose Integration
+* Skeleton Overlay
+* Landmark Detection
+* Joint Angle Calculation
+
+### Exercise Detection
+
+* Squat Detection
+* Pushup Detection
+* Lunge Detection
+* Jumping Jack Detection
+
+### Rep Counting
+
+* Accurate Rep Counting
+* State Machine Logic
+* False Count Prevention
+
+### Form Validation
+
+* Squat Form Feedback
+* Pushup Form Feedback
+* Lunge Form Feedback
+* Real-Time Accuracy Score
+
+Generate a report listing:
+
+✅ Fully Implemented
+
+⚠️ Partially Implemented
+
+❌ Missing
+
+If anything is missing or incomplete, implement or fix it before starting Phase 5.
+
+---
+
+EXERCISE LEARNING MODE
+
+Before any workout begins, the application must teach the user how to perform the selected exercise correctly.
+
+When a user selects an exercise, display a dedicated "How to Perform" page containing:
+
+* Exercise name
+* Target muscles
+* Difficulty level
+* Benefits
+* Common mistakes
+* Safety tips
+* Number of sets and repetitions
+* Estimated calories burned
+
+Include:
+
+1. Step-by-step written instructions.
+
+Example:
+
+Squats
+
+Step 1:
+Stand with feet shoulder-width apart.
+
+Step 2:
+Keep your chest up.
+
+Step 3:
+Lower your hips until your thighs are parallel to the ground.
+
+Step 4:
+Push through your heels to stand back up.
+
+2. Animated Demonstration
+
+Show a looping animation or 3D avatar demonstrating the exercise with proper form.
+
+3. Image Guide
+
+Display illustrations of:
+
+* Starting position
+* Mid movement
+* Final position
+
+4. Voice Instructions
+
+The AI coach should explain each step aloud before the workout starts.
+
+Example:
+
+"Stand with your feet shoulder-width apart."
+
+"Keep your back straight."
+
+"Lower yourself slowly."
+
+"Push back up through your heels."
+
+5. Practice Mode
+
+Allow the user to practice without counting repetitions.
+
+During practice:
+
+* Give live posture corrections.
+* Explain mistakes.
+* Do not count reps.
+
+Only after the user demonstrates acceptable form should the app ask:
+
+"Your form looks good. Would you like to begin your workout?"
+
+Buttons:
+
+* Start Workout
+* Practice Again
+
+---
+
+After the Project Audit and Exercise Learning Mode are complete, continue with the implementation of Phase 5, Phase 6, and Phase 7.
